@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="id"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Temperature Monitor | IoT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script><script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head><body><main class="page">
+<header class="topbar"><div><p class="eyebrow">IOT DEVICE MONITORING</p><h1>Temperature Monitor</h1><p class="subtitle">Pemantauan suhu ruang server secara langsung</p></div>
+<div class="connection-pill" id="connectionPill"><span class="status-dot"></span><span id="connectionText">Menghubungkan...</span></div></header>
+<section class="device-strip">
+<div><span class="muted">Perangkat</span><strong>ESP32 · Device A01</strong></div>
+<div><span class="muted">MQTT topic</span><strong class="topic">device-architect/demo-esp32/temp-A01</strong></div>
+<div><span class="muted">Pembaruan terakhir</span><strong id="lastUpdate">Belum ada data</strong></div></section>
+<section class="metrics">
+<article class="metric-card"><div class="metric-heading"><span>Temperatur</span><span class="metric-icon">°C</span></div><div class="metric-value"><span id="temperature">--.-</span><small>°C</small></div><div class="metric-foot"><span class="state-label" id="temperatureState">Menunggu data</span><span class="muted">Batas kontrol &gt; 30°C</span></div></article>
+<article class="metric-card"><div class="metric-heading"><span>Kelembapan</span><span class="metric-icon">RH</span></div><div class="metric-value"><span id="humidity">--</span><small>%</small></div><div class="metric-foot"><span class="state-label">DHT22</span><span class="muted">Relative humidity</span></div></article>
+<article class="metric-card"><div class="metric-heading"><span>Status kipas</span><span class="metric-icon">↻</span></div><div class="metric-value status-value" id="fanStatus">--</div><div class="metric-foot"><span class="state-label" id="fanDescription">Menunggu data</span><span class="muted">Relay GPIO 26</span></div></article>
+<article class="metric-card"><div class="metric-heading"><span>Status sensor</span><span class="metric-icon">✓</span></div><div class="metric-value status-value" id="sensorStatus">--</div><div class="metric-foot"><span class="state-label" id="sequence">Sequence: --</span><span class="muted">DHT22 · RMT</span></div></article></section>
+<section class="content-grid"><article class="panel"><div class="panel-heading"><div><h2>Riwayat temperatur</h2><p>Data yang diterima dari MQTT</p></div><span class="live-label">● LIVE</span></div><div class="chart-wrap"><canvas id="temperatureChart"></canvas></div></article>
+<article class="panel info-panel"><div class="panel-heading"><div><h2>Informasi perangkat</h2><p>Status pesan terakhir</p></div></div>
+<div class="info-row"><span>Waktu aktif (uptime)</span><strong id="uptime">--</strong></div><div class="info-row"><span>Nomor urut data</span><strong id="sequenceInfo">--</strong></div><div class="info-row"><span>Topic diterima</span><strong>temp-A01</strong></div><div class="info-row"><span>Pesan diterima</span><strong id="messageCount">0</strong></div><div class="notice" id="notice">Menunggu pesan dari ESP32.</div></article></section>
+<footer><span>IoT Temperature Monitoring · Prototype dashboard</span><span>MQTT over WSS · HiveMQ Public Broker</span></footer>
+</main><script src="app.js"></script></body></html>
